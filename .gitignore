@@ -1,0 +1,5 @@
+resolver.db
+resolver.db-wal
+resolver.db-shm
+*.db
+server
