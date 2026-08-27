@@ -1,0 +1,16 @@
+.git
+.gitignore
+resolver.db
+*.db
+*.db-shm
+*.db-wal
+server
+/dist
+/bin
+*.exe
+*.out
+node_modules
+vendor/
+*.zip
+*.tar
+*.tar.gz
