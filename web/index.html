@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>组件版本依赖解析服务</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>组件版本依赖解析服务</h1>
+    <div id="health" class="status unknown">健康检查中…</div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>登记组件包</h2>
+      <form id="pkgForm">
+        <input type="text" id="pkgName" placeholder="包名，如 my-app" required pattern="[a-z0-9][a-z0-9.-]{0,127}">
+        <button type="submit">登记</button>
+      </form>
+      <input type="text" id="pkgSearch" placeholder="搜索包名 (可选 substring)">
+      <div id="pkgMsg" class="msg"></div>
+      <h3>已登记包</h3>
+      <ul id="pkgList" class="list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>依赖覆盖 (Override)</h2>
+      <form id="overrideForm">
+        <input type="text" id="ovPkg" placeholder="包名" required>
+        <input type="text" id="ovVer" placeholder="强制版本，如 1.0.0" required>
+        <button type="submit">设置覆盖</button>
+      </form>
+      <div id="overrideMsg" class="msg"></div>
+      <ul id="overrideList" class="list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>登记版本与依赖</h2>
+      <form id="verForm">
+        <label>包名
+          <select id="verPkg" required></select>
+        </label>
+        <label>版本
+          <input type="text" id="verVersion" placeholder="1.0.0" required>
+        </label>
+        <div id="depsEditor">
+          <div class="dep-row">
+            <input type="text" class="dep-pkg" placeholder="依赖包名">
+            <input type="text" class="dep-constraint" placeholder="约束，如 >=1.0.0">
+            <button type="button" class="remove-dep">-</button>
+          </div>
+        </div>
+        <button type="button" id="addDep">+ 添加依赖</button>
+        <button type="submit">登记版本</button>
+      </form>
+      <div id="verMsg" class="msg"></div>
+    </section>
+
+    <section class="card">
+      <h2>提交 Manifest 解析</h2>
+      <textarea id="manifest" rows="6">{
+  "manifest": {
+    "dependencies": [
+      { "package": "app", "constraint": ">=1.0.0" }
+    ]
+  }
+}</textarea>
+      <button id="resolveBtn">解析</button>
+      <div id="resolveResult" class="msg"></div>
+      <pre id="resolveTree" class="tree"></pre>
+    </section>
+
+    <section class="card">
+      <h2>解析历史</h2>
+      <button id="historyBtn">刷新历史</button>
+      <ul id="historyList" class="list"></ul>
+      <div id="historyDetail" class="msg"></div>
+      <button id="lockfileBtn" style="display:none">导出锁文件</button>
+    </section>
+
+    <section class="card">
+      <h2>变更审计</h2>
+      <input type="text" id="auditType" placeholder="entity_type (如 package)">
+      <button id="auditBtn">查询审计</button>
+      <ul id="auditList" class="list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
